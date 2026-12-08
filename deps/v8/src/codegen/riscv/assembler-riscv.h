@@ -642,7 +642,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
           lmul = (sew + 2) > kRvvELEN ? m1 : mf4;
           break;
         default:
-          static_assert(kMaxRvvVLEN <= 512, "Unsupported VLEN");
+          static_assert(kMaxRvvVLEN <= 1024, "Unsupported VLEN");
           UNIMPLEMENTED();
       }
       if (sew == E8) {
@@ -671,7 +671,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
           lmul = (sew + 3) > kRvvELEN ? m1 : mf8;
           break;
         default:
-          static_assert(kMaxRvvVLEN <= 512, "Unsupported VLEN");
+          static_assert(kMaxRvvVLEN <= 1024, "Unsupported VLEN");
           UNIMPLEMENTED();
       }
       if (sew == E8) {
@@ -700,7 +700,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase,
           lmul = (sew + 1) > kRvvELEN ? m1 : mf2;
           break;
         default:
-          static_assert(kMaxRvvVLEN <= 512, "Unsupported VLEN");
+          static_assert(kMaxRvvVLEN <= 1024, "Unsupported VLEN");
           UNIMPLEMENTED();
       }
       if (sew == E8) {

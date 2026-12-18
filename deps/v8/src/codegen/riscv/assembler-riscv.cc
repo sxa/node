@@ -43,6 +43,7 @@
 #include "src/diagnostics/disasm.h"
 #include "src/diagnostics/disassembler.h"
 #include "src/objects/heap-number-inl.h"
+#include <iostream>
 
 namespace v8 {
 namespace internal {
@@ -112,8 +113,13 @@ void CpuFeatures::ProbeImpl(bool cross_compile) {
   if (cpu.has_rvv()) {
     supported_.Add(RISCV_SIMD);
     vlen_ = cpu.vlen();
+    std::cerr << "RISC-V CPU Vector length detected as " << vlen_ << std::endl;
+    CpuFeatures::PrintFeatures();
     DCHECK_NE(vlen_, base::CPU::kUnknownVlen);
+  } else {
+     std::cerr << "RISC-V vector instructions not enabled" << std::endl;;
   }
+
   if (cpu.has_zba()) supported_.Add(ZBA);
   if (cpu.has_zbb()) supported_.Add(ZBB);
   if (cpu.has_zbs()) supported_.Add(ZBS);

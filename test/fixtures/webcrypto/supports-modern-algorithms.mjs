@@ -132,7 +132,7 @@ export const vectors = {
     [hybridKems, 'MLKEM768-P256'],
     [hybridKems, 'MLKEM768-X25519'],
     [hybridKems, 'MLKEM1024-P384'],
-    [ocb, 'AES-OCB'],
+    [ocb, { name: 'AES-OCB', length: 128 }],
     [argon2, 'Argon2d'],
     [argon2, 'Argon2i'],
     [argon2, 'Argon2id'],

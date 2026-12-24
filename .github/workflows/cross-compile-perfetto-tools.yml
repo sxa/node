@@ -3,6 +3,7 @@
 name: Cross build Perfetto tools
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main

@@ -938,11 +938,11 @@ else ifeq ($(OSTYPE),sunos)
 # is not installable on non-wasm32 hosts (cpu: wasm32).
 $(apidoc_outputs):
 	@echo "Skipping $@ (not currently supported by $(OSTYPE) machines)"
-else ifeq ($(ARCHTYPE),riscv64)
-# Many riscv64 environments (except qemu) fail on the wasm steps here
-# https://github.com/nodejs/build/issues/4099#issuecomment-4038743335
-$(apidoc_outputs):
-	@echo "Skipping $@ (not currently supported by $(DESTCPU) machines)"
+#else ifeq ($(ARCHTYPE),riscv64)
+## Many riscv64 environments (except qemu) fail on the wasm steps here
+## https://github.com/nodejs/build/issues/4099#issuecomment-4038743335
+#$(apidoc_outputs):
+#	@echo "Skipping $@ (not currently supported by $(DESTCPU) machines)"
 else
 out/doc/.docbuildstamp: $(apidoc_sources) tools/doc/node_modules | out/doc/api
 	@if [ "$(shell $(node_use_openssl_and_icu))" != "true" ]; then \

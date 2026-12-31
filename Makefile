@@ -949,6 +949,7 @@ out/doc/.docbuildstamp: $(apidoc_sources) tools/doc/node_modules | out/doc/api
 		echo "Skipping $@ (no crypto and/or no ICU)"; \
 	else \
 		$(call available-node, \
+			--no-parallel-scavenge \
 			$(DOC_KIT) generate \
 			--log-level $(DOC_KIT_LOG_LEVEL) \
 			--config-file tools/doc/web.doc-kit.config.mjs \
